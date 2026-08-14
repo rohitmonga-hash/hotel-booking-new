@@ -1,0 +1,1008 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+
+    <!-- =========================
+         HOTEL DETAILS
+    ========================== -->
+
+    <div class="hotel-detail-card mb-5">
+
+        <!-- Hotel Image -->
+
+        <div class="hotel-detail-image-wrapper">
+
+            <img
+                src="<%= hotel.image.url %>"
+                class="hotel-detail-image"
+                alt="<%= hotel.name %>"
+            >
+
+            <div class="hotel-detail-rating">
+                ⭐ <%= hotel.rating %>
+            </div>
+
+        </div>
+
+
+        <!-- Hotel Information -->
+
+        <div class="hotel-detail-content">
+
+            <div class="hotel-detail-header">
+
+                <div>
+
+                    <h1 class="hotel-detail-title">
+                        <%= hotel.name %>
+                    </h1>
+
+                    <p class="hotel-detail-location">
+                        📍 <%= hotel.city %>, <%= hotel.state %>
+                    </p>
+
+                </div>
+
+                <div class="hotel-detail-price">
+
+                    <strong>
+                        ₹<%= hotel.price %>
+                    </strong>
+
+                    <span>
+                        / night
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- Description -->
+
+            <div class="hotel-section">
+
+                <h4>
+                    About This Hotel
+                </h4>
+
+                <p>
+                    <%= hotel.description %>
+                </p>
+
+            </div>
+
+
+            <!-- Rooms -->
+
+            <div class="hotel-section">
+
+                <h4>
+                    Availability
+                </h4>
+
+                <p>
+                    🛏️
+                    <strong>
+                        <%= hotel.roomsAvailable %>
+                    </strong>
+                    rooms currently available
+                </p>
+
+            </div>
+
+
+            <!-- Amenities -->
+
+            <div class="hotel-section">
+
+                <h4>
+                    Amenities
+                </h4>
+
+                <div class="amenities-list">
+
+                    <% for(let amenity of hotel.amenities){ %>
+
+                        <span class="amenity-item">
+                            ✓ <%= amenity %>
+                        </span>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+
+            <!-- Owner -->
+
+            <p class="hotel-owner">
+
+                <strong>
+                    Owner:
+                </strong>
+
+                <%= hotel.owner.username %>
+
+            </p>
+
+
+            <!-- Edit / Delete -->
+
+            <div class="hotel-actions">
+
+                <a
+                    href="/hotels/<%= hotel._id %>/edit"
+                    class="btn btn-warning"
+                >
+                    Edit
+                </a>
+
+
+                <form
+                    action="/hotels/<%= hotel._id %>?_method=DELETE"
+                    method="POST"
+                    style="display:inline"
+                >
+
+                    <button class="btn btn-danger">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         BOOKING SECTION
+    ========================== -->
+
+    <% if(currUser){ %>
+
+        <div class="booking-card mb-5">
+
+            <div class="booking-header">
+
+                <h2>
+                    Book This Hotel
+                </h2>
+
+                <p>
+                    Select your dates and number of rooms
+                </p>
+
+            </div>
+
+
+            <form
+                action="/hotels/<%= hotel._id %>/book"
+                method="POST"
+            >
+
+                <div class="row g-3">
+
+
+                    <!-- Check-in -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Check-in Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="booking[checkIn]"
+                            id="checkIn"
+                            class="form-control"
+                            min="<%= new Date().toISOString().split('T')[0] %>"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Check-out -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Check-out Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="booking[checkOut]"
+                            id="checkOut"
+                            class="form-control"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Rooms -->
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Number of Rooms
+                        </label>
+
+                        <input
+                            type="number"
+                            name="booking[rooms]"
+                            id="rooms"
+                            class="form-control"
+                            min="1"
+                            max="<%= hotel.roomsAvailable %>"
+                            required
+                        >
+
+                        <small class="text-muted">
+
+                            <%= hotel.roomsAvailable %>
+                            rooms currently available
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Availability -->
+
+                <div class="availability-box mt-4">
+
+                    <strong id="availabilityMessage">
+
+                        Select your dates to check availability.
+
+                    </strong>
+
+                </div>
+
+
+                <!-- Estimated Total -->
+
+                <div class="booking-total mt-4">
+
+                    <span>
+                        Estimated Total
+                    </span>
+
+                    <strong>
+                        ₹<span id="totalPrice">0</span>
+                    </strong>
+
+                </div>
+
+
+                <!-- Payment -->
+
+                <button
+                    type="button"
+                    id="payButton"
+                    class="btn pay-book-btn mt-3"
+                >
+                    Pay & Book
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+    <% } else { %>
+
+
+        <!-- Login Message -->
+
+        <div class="login-booking-alert mb-5">
+
+            Please
+
+            <a href="/login">
+                login
+            </a>
+
+            to book this hotel.
+
+        </div>
+
+
+    <% } %>
+
+
+
+    <!-- =========================
+         HOTEL LOCATION
+    ========================== -->
+
+    <div class="hotel-map-section mb-5">
+
+        <div class="section-title">
+
+            <h3>
+                Hotel Location
+            </h3>
+
+            <p>
+                Find the exact location of the hotel
+            </p>
+
+        </div>
+
+
+        <div
+            id="map"
+            data-latitude="<%= hotel.latitude %>"
+            data-longitude="<%= hotel.longitude %>"
+            class="hotel-map"
+        ></div>
+
+    </div>
+
+
+
+    <!-- =========================
+         ADD REVIEW
+    ========================== -->
+
+    <div class="review-form-card mb-5">
+
+        <div class="section-title">
+
+            <h3>
+                Write a Review
+            </h3>
+
+            <p>
+                Share your experience with other guests
+            </p>
+
+        </div>
+
+
+        <form
+            action="/hotels/<%= hotel._id %>/reviews"
+            method="POST"
+        >
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Rating
+                </label>
+
+                <input
+                    type="number"
+                    min="1"
+                    max="5"
+                    name="review[rating]"
+                    class="form-control"
+                    placeholder="Enter rating from 1 to 5"
+                    required
+                >
+
+            </div>
+
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Comment
+                </label>
+
+                <textarea
+                    name="review[comment]"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Write your experience..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="btn review-submit-btn"
+            >
+                Submit Review
+            </button>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- =========================
+         REVIEWS
+    ========================== -->
+
+    <div class="reviews-section">
+
+        <div class="section-title">
+
+            <h3>
+                Guest Reviews
+            </h3>
+
+        </div>
+
+
+        <% if(hotel.reviews.length === 0){ %>
+
+            <div class="no-reviews">
+
+                <div class="no-reviews-icon">
+                    💬
+                </div>
+
+                <h5>
+                    No reviews yet
+                </h5>
+
+                <p>
+                    Be the first person to review this hotel.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+
+            <div class="row g-4">
+
+                <% for(let review of hotel.reviews){ %>
+
+                    <div class="col-md-6">
+
+                        <div class="review-card">
+
+
+                            <!-- Review Header -->
+
+                            <div class="review-header">
+
+                                <div>
+
+                                    <h5>
+                                        ⭐ <%= review.rating %>/5
+                                    </h5>
+
+                                    <small>
+                                        By <%= review.author.username %>
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Review Comment -->
+
+                            <p class="review-comment">
+                                <%= review.comment %>
+                            </p>
+
+
+                            <!-- Review Actions -->
+
+                            <% if(currUser && review.author._id.equals(currUser._id)){ %>
+
+                                <div class="review-actions">
+
+                                    <form
+                                        action="/hotels/<%= hotel._id %>/reviews/<%= review._id %>?_method=DELETE"
+                                        method="POST"
+                                    >
+
+                                        <button
+                                            class="btn btn-danger btn-sm"
+                                        >
+                                            Delete Review
+                                        </button>
+
+                                    </form>
+
+
+                                    <a
+                                        href="/hotels/<%= hotel._id %>/reviews/<%= review._id %>/edit"
+                                        class="btn btn-warning btn-sm"
+                                    >
+                                        Edit
+                                    </a>
+
+                                </div>
+
+                            <% } %>
+
+
+                        </div>
+
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     BOOKING DATA
+========================== -->
+
+<div
+    id="bookingData"
+    data-price="<%= hotel.price %>"
+></div>
+
+
+
+<!-- =========================
+     LEAFLET CSS
+========================== -->
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+
+
+<!-- =========================
+     LEAFLET JS
+========================== -->
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+
+<script>
+
+    const mapElement =
+        document.getElementById("map");
+
+    const latitude =
+        Number(mapElement.dataset.latitude);
+
+    const longitude =
+        Number(mapElement.dataset.longitude);
+
+
+    const map = L.map("map").setView(
+        [latitude, longitude],
+        13
+    );
+
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution:
+                "&copy; OpenStreetMap contributors"
+        }
+    ).addTo(map);
+
+
+    L.marker([latitude, longitude])
+        .addTo(map)
+        .bindPopup("Hotel Location")
+        .openPopup();
+
+</script>
+
+
+
+<!-- =========================
+     BOOKING JAVASCRIPT
+========================== -->
+
+<script>
+
+    const checkIn =
+        document.getElementById("checkIn");
+
+    const checkOut =
+        document.getElementById("checkOut");
+
+    const rooms =
+        document.getElementById("rooms");
+
+    const totalPrice =
+        document.getElementById("totalPrice");
+
+
+    const bookingData =
+        document.getElementById("bookingData");
+
+    const pricePerNight =
+        Number(bookingData.dataset.price);
+
+
+
+    async function checkAvailability() {
+
+        if (!checkIn.value || !checkOut.value) {
+            return;
+        }
+
+
+        const response = await fetch(
+            `/hotels/<%= hotel._id %>/availability?checkIn=${checkIn.value}&checkOut=${checkOut.value}`
+        );
+
+
+        const data =
+            await response.json();
+
+
+        const availabilityMessage =
+            document.getElementById(
+                "availabilityMessage"
+            );
+
+
+        if (data.availableRooms <= 0) {
+
+            availabilityMessage.textContent =
+                "No rooms available for these dates.";
+
+            rooms.max = 0;
+
+        } else {
+
+            availabilityMessage.textContent =
+                `${data.availableRooms} rooms available for these dates.`;
+
+            rooms.max =
+                data.availableRooms;
+
+        }
+
+    }
+
+
+
+    function calculateTotal() {
+
+        if (
+            !checkIn.value ||
+            !checkOut.value ||
+            !rooms.value
+        ) {
+
+            totalPrice.textContent = "0";
+
+            return;
+        }
+
+
+        const start =
+            new Date(checkIn.value);
+
+        const end =
+            new Date(checkOut.value);
+
+
+        const millisecondsPerDay =
+            1000 * 60 * 60 * 24;
+
+
+        const nights =
+            Math.ceil(
+                (end - start) /
+                millisecondsPerDay
+            );
+
+
+        if (nights <= 0) {
+
+            totalPrice.textContent = "0";
+
+            return;
+        }
+
+
+        const total =
+            nights *
+            Number(rooms.value) *
+            pricePerNight;
+
+
+        totalPrice.textContent =
+            total;
+
+    }
+
+
+
+    checkIn.addEventListener(
+        "change",
+        async () => {
+
+            checkOut.min =
+                checkIn.value;
+
+
+            if (
+                checkOut.value &&
+                checkOut.value <= checkIn.value
+            ) {
+
+                checkOut.value = "";
+
+            }
+
+
+            calculateTotal();
+
+
+            if (checkOut.value) {
+
+                await checkAvailability();
+
+            }
+
+        }
+    );
+
+
+
+    checkOut.addEventListener(
+        "change",
+        async () => {
+
+            calculateTotal();
+
+            await checkAvailability();
+
+        }
+    );
+
+
+
+    rooms.addEventListener(
+        "input",
+        calculateTotal
+    );
+
+</script>
+
+
+
+<!-- =========================
+     RAZORPAY
+========================== -->
+
+<script
+    src="https://checkout.razorpay.com/v1/checkout.js">
+</script>
+
+
+
+<script>
+
+    const payButton =
+        document.getElementById("payButton");
+
+
+    if (payButton) {
+
+        payButton.addEventListener(
+            "click",
+            async () => {
+
+                const total =
+                    Number(
+                        document
+                            .getElementById("totalPrice")
+                            .textContent
+                    );
+
+
+                if (!total || total <= 0) {
+
+                    alert(
+                        "Please select valid dates and rooms."
+                    );
+
+                    return;
+
+                }
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/payment/create-order",
+                            {
+                                method: "POST",
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body: JSON.stringify({
+                                    amount: total
+                                })
+                            }
+                        );
+
+
+                    const order =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        alert(
+                            "Unable to create payment order."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const options = {
+
+                        key:
+                            "<%= razorpayKeyId %>",
+
+                        amount:
+                            order.amount,
+
+                        currency:
+                            order.currency,
+
+                        name:
+                            "HotelBooking",
+
+                        description:
+                            "Hotel Booking Payment",
+
+                        order_id:
+                            order.id,
+
+
+                        handler:
+                            async function(response) {
+
+                                try {
+
+                                    const verifyResponse =
+                                        await fetch(
+                                            "/payment/verify",
+                                            {
+                                                method: "POST",
+
+                                                headers: {
+                                                    "Content-Type":
+                                                        "application/json"
+                                                },
+
+                                                body: JSON.stringify({
+
+                                                    razorpay_order_id:
+                                                        response.razorpay_order_id,
+
+                                                    razorpay_payment_id:
+                                                        response.razorpay_payment_id,
+
+                                                    razorpay_signature:
+                                                        response.razorpay_signature,
+
+                                                    booking: {
+
+                                                        hotelId:
+                                                            "<%= hotel._id %>",
+
+                                                        checkIn:
+                                                            checkIn.value,
+
+                                                        checkOut:
+                                                            checkOut.value,
+
+                                                        rooms:
+                                                            rooms.value,
+
+                                                        totalPrice:
+                                                            total
+
+                                                    }
+
+                                                })
+
+                                            }
+                                        );
+
+
+                                    const data =
+                                        await verifyResponse.json();
+
+
+                                    if (data.success) {
+
+                                        window.location.href =
+                                            "/bookings";
+
+                                    } else {
+
+                                        alert(
+                                            "Payment verification failed."
+                                        );
+
+                                    }
+
+                                } catch (error) {
+
+                                    console.log(error);
+
+                                    alert(
+                                        "Something went wrong while verifying payment."
+                                    );
+
+                                }
+
+                            },
+
+
+                        theme: {
+
+                            color:
+                                "#d4af37"
+
+                        }
+
+                    };
+
+
+                    const razorpay =
+                        new Razorpay(options);
+
+
+                    razorpay.open();
+
+
+                } catch (error) {
+
+                    console.log(error);
+
+                    alert(
+                        "Something went wrong with payment."
+                    );
+
+                }
+
+            }
+        );
+
+    }
+
+</script>

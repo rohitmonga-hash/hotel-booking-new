@@ -1,0 +1,286 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <div class="hotel-form-card">
+
+        <!-- Header -->
+
+        <div class="hotel-form-header">
+
+            <h1>
+                🏨 Add New Hotel
+            </h1>
+
+            <p>
+                Add your hotel details and make it available for guests.
+            </p>
+
+        </div>
+
+
+        <!-- Form -->
+
+        <form
+            action="/hotels"
+            method="POST"
+            enctype="multipart/form-data"
+        >
+
+            <!-- Hotel Name -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Hotel Name
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="hotel[name]"
+                    placeholder="Enter hotel name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- City & State -->
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="hotel[city]"
+                        placeholder="Enter city"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        State
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="hotel[state]"
+                        placeholder="Enter state"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    class="form-control"
+                    name="hotel[description]"
+                    rows="5"
+                    placeholder="Hotel description"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- Price & Rating -->
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Price Per Night (₹)
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            ₹
+                        </span>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            name="hotel[price]"
+                            placeholder="4500"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Rating
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="5"
+                        class="form-control"
+                        name="hotel[rating]"
+                        placeholder="4.5"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Rooms Available -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Rooms Available
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="hotel[roomsAvailable]"
+                    placeholder="20"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Latitude & Longitude -->
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Latitude
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        class="form-control"
+                        name="hotel[latitude]"
+                        placeholder="Example: 28.6139"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Longitude
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        class="form-control"
+                        name="hotel[longitude]"
+                        placeholder="Example: 77.2090"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Hotel Image -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Hotel Image
+                </label>
+
+                <input
+                    type="file"
+                    name="hotel[image]"
+                    class="form-control"
+                    accept="image/*"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Amenities -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Amenities
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="hotel[amenities]"
+                    placeholder="WiFi, Pool, Gym, Parking"
+                >
+
+                <small class="text-muted">
+                    Enter amenities separated by commas.
+                </small>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="hotel-form-actions">
+
+                <a
+                    href="/hotels"
+                    class="btn cancel-form-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn save-hotel-btn"
+                >
+                    Create Hotel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

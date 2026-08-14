@@ -1,0 +1,90 @@
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="footer-content">
+
+            <!-- Brand -->
+
+            <div class="footer-brand">
+
+                <h3>
+                    🏨 HotelBooking
+                </h3>
+
+                <p>
+                    Find your perfect stay and book with ease.
+                </p>
+
+            </div>
+
+
+            <!-- Quick Links -->
+
+            <div class="footer-links">
+
+                <h5>
+                    Quick Links
+                </h5>
+
+                <a href="/hotels">
+                    Hotels
+                </a>
+
+                <% if(currUser){ %>
+
+                    <a href="/bookings">
+                        My Bookings
+                    </a>
+
+                <% } %>
+
+            </div>
+
+
+            <!-- Account -->
+
+            <div class="footer-links">
+
+                <h5>
+                    Account
+                </h5>
+
+                <% if(currUser){ %>
+
+                    <a href="/logout">
+                        Logout
+                    </a>
+
+                <% } else { %>
+
+                    <a href="/login">
+                        Login
+                    </a>
+
+                    <a href="/signup">
+                        Sign Up
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 HotelBooking. All rights reserved.
+            </p>
+
+            <p>
+                Built with Node.js • Express • EJS • MongoDB
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>

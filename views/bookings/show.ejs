@@ -1,0 +1,190 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+
+    <div class="booking-page-header mb-4">
+
+        <h2>
+            Booking Details
+        </h2>
+
+        <p>
+            Review your hotel reservation details
+        </p>
+
+    </div>
+
+
+    <div class="booking-details-card">
+
+        <!-- Hotel Image -->
+
+        <div class="booking-details-image">
+
+            <img
+                src="<%= booking.hotel.image.url %>"
+                alt="<%= booking.hotel.name %>"
+            >
+
+            <div class="booking-details-badge">
+                Confirmed
+            </div>
+
+        </div>
+
+
+        <!-- Content -->
+
+        <div class="booking-details-body">
+
+            <!-- Hotel Information -->
+
+            <div class="booking-hotel-header">
+
+                <div>
+
+                    <h2>
+                        <%= booking.hotel.name %>
+                    </h2>
+
+                    <p>
+                        📍
+                        <%= booking.hotel.city %>,
+                        <%= booking.hotel.state %>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- Guest -->
+
+            <div class="booking-section">
+
+                <h5>
+                    Guest Information
+                </h5>
+
+                <div class="booking-detail-row">
+
+                    <span>
+                        Guest
+                    </span>
+
+                    <strong>
+                        <%= booking.user.username %>
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Stay Details -->
+
+            <div class="booking-section">
+
+                <h5>
+                    Stay Details
+                </h5>
+
+                <div class="booking-detail-grid">
+
+                    <div class="booking-detail-box">
+
+                        <span>
+                            Check-in
+                        </span>
+
+                        <strong>
+                            <%= booking.checkIn.toDateString() %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="booking-detail-box">
+
+                        <span>
+                            Check-out
+                        </span>
+
+                        <strong>
+                            <%= booking.checkOut.toDateString() %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="booking-detail-box">
+
+                        <span>
+                            Rooms
+                        </span>
+
+                        <strong>
+                            <%= booking.rooms %>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="booking-detail-box total-box">
+
+                        <span>
+                            Total Price
+                        </span>
+
+                        <strong>
+                            ₹<%= booking.totalPrice %>
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+
+            <!-- Actions -->
+
+            <div class="booking-show-actions">
+
+                <a
+                    href="/bookings"
+                    class="btn back-bookings-btn"
+                >
+                    ← Back to My Bookings
+                </a>
+
+
+                <form
+                    action="/bookings/<%= booking._id %>?_method=DELETE"
+                    method="POST"
+                >
+
+                    <button
+                        type="submit"
+                        class="btn cancel-show-btn"
+                    >
+                        Cancel Booking
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,139 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="auth-page">
+
+    <div class="auth-card">
+
+        <!-- Header -->
+
+        <div class="auth-header">
+
+            <div class="auth-icon">
+                📝
+            </div>
+
+            <h2>
+                Create Your Account
+            </h2>
+
+            <p>
+                Join HotelBooking and start booking your stay
+            </p>
+
+        </div>
+
+
+        <!-- Signup Form -->
+
+        <form action="/signup" method="POST">
+
+            <!-- Username -->
+
+            <div class="auth-form-group">
+
+                <label>
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    class="form-control"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="auth-form-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Password -->
+
+            <div class="auth-form-group">
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    class="form-control"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Signup Button -->
+
+            <button
+                type="submit"
+                class="auth-primary-btn"
+            >
+                Create Account
+            </button>
+
+        </form>
+
+
+        <!-- Divider -->
+
+        <div class="auth-divider">
+            <span>OR</span>
+        </div>
+
+
+        <!-- Google Signup/Login -->
+
+        <a
+            href="/auth/google"
+            class="google-login-btn"
+        >
+
+            <i class="fa-brands fa-google"></i>
+
+            Continue with Google
+
+        </a>
+
+
+        <!-- Login -->
+
+        <div class="auth-footer">
+
+            <span>
+                Already have an account?
+            </span>
+
+            <a href="/login">
+                Login
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

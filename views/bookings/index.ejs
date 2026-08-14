@@ -1,0 +1,199 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <!-- Page Header -->
+
+    <div class="booking-page-header mb-5">
+
+        <h2>
+            My Bookings
+        </h2>
+
+        <p>
+            Manage your hotel reservations
+        </p>
+
+    </div>
+
+
+    <% if(bookings.length === 0){ %>
+
+        <!-- Empty State -->
+
+        <div class="empty-booking-card">
+
+            <div class="empty-booking-icon">
+                🏨
+            </div>
+
+            <h3>
+                No Bookings Yet
+            </h3>
+
+            <p>
+                You haven't booked any hotels yet.
+                Find a hotel and make your first reservation.
+            </p>
+
+            <a
+                href="/hotels"
+                class="btn browse-hotels-btn"
+            >
+                Browse Hotels
+            </a>
+
+        </div>
+
+
+    <% } else { %>
+
+
+        <!-- Booking Cards -->
+
+        <div class="row g-4">
+
+            <% for(let booking of bookings){ %>
+
+                <div class="col-md-6">
+
+                    <div class="booking-card">
+
+                        <!-- Hotel Image -->
+
+                        <div class="booking-image-wrapper">
+
+                            <img
+                                src="<%= booking.hotel.image.url %>"
+                                alt="<%= booking.hotel.name %>"
+                                class="booking-image"
+                            >
+
+                            <div class="booking-badge">
+                                Confirmed
+                            </div>
+
+                        </div>
+
+
+                        <!-- Card Content -->
+
+                        <div class="booking-card-body">
+
+                            <h3 class="booking-hotel-name">
+                                <%= booking.hotel.name %>
+                            </h3>
+
+
+                            <p class="booking-location">
+                                📍
+                                <%= booking.hotel.city %>,
+                                <%= booking.hotel.state %>
+                            </p>
+
+
+                            <!-- Dates -->
+
+                            <div class="booking-info-grid">
+
+                                <div class="booking-info">
+
+                                    <span>
+                                        Check-in
+                                    </span>
+
+                                    <strong>
+                                        <%= booking.checkIn.toDateString() %>
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="booking-info">
+
+                                    <span>
+                                        Check-out
+                                    </span>
+
+                                    <strong>
+                                        <%= booking.checkOut.toDateString() %>
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Booking Details -->
+
+                            <div class="booking-details">
+
+                                <div>
+
+                                    <span>
+                                        Rooms
+                                    </span>
+
+                                    <strong>
+                                        <%= booking.rooms %>
+                                    </strong>
+
+                                </div>
+
+
+                                <div class="booking-total">
+
+                                    <span>
+                                        Total Amount
+                                    </span>
+
+                                    <strong>
+                                        ₹<%= booking.totalPrice %>
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Actions -->
+
+                            <div class="booking-actions">
+
+                                <a
+                                    href="/bookings/<%= booking._id %>"
+                                    class="btn view-hotel-btn"
+                                >
+                                    Booking Details
+                                </a>
+
+
+                                <form
+                                    action="/bookings/<%= booking._id %>?_method=DELETE"
+                                    method="POST"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="btn cancel-booking-btn"
+                                    >
+                                        Cancel Booking
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    <% } %>
+
+</div>

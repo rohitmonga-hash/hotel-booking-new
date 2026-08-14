@@ -1,0 +1,282 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-5">
+
+    <div class="hotel-form-card">
+
+        <!-- Header -->
+
+        <div class="hotel-form-header">
+
+            <h1>
+                ✏️ Edit Hotel
+            </h1>
+
+            <p>
+                Update your hotel information.
+            </p>
+
+        </div>
+
+
+        <form
+            action="/hotels/<%= hotel._id %>?_method=PUT"
+            method="POST"
+        >
+
+            <!-- Hotel Name -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Hotel Name
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="hotel[name]"
+                    value="<%= hotel.name %>"
+                    required
+                >
+
+            </div>
+
+
+            <!-- City & State -->
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="hotel[city]"
+                        value="<%= hotel.city %>"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        State
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="hotel[state]"
+                        value="<%= hotel.state %>"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Description -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Description
+                </label>
+
+                <textarea
+                    class="form-control"
+                    name="hotel[description]"
+                    rows="5"
+                    required
+                ><%= hotel.description %></textarea>
+
+            </div>
+
+
+            <!-- Price & Rating -->
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Price Per Night (₹)
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            ₹
+                        </span>
+
+                        <input
+                            type="number"
+                            class="form-control"
+                            name="hotel[price]"
+                            value="<%= hotel.price %>"
+                            min="0"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Rating
+                    </label>
+
+                    <input
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="5"
+                        class="form-control"
+                        name="hotel[rating]"
+                        value="<%= hotel.rating %>"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Rooms -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Rooms Available
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    name="hotel[roomsAvailable]"
+                    value="<%= hotel.roomsAvailable %>"
+                    min="1"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Latitude & Longitude -->
+
+            <div class="row">
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Latitude
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        class="form-control"
+                        name="hotel[latitude]"
+                        value="<%= hotel.latitude %>"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="col-md-6 mb-4">
+
+                    <label class="form-label">
+                        Longitude
+                    </label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        class="form-control"
+                        name="hotel[longitude]"
+                        value="<%= hotel.longitude %>"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- Image URL -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Image URL
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="hotel[image]"
+                    value="<%= hotel.image %>"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Amenities -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Amenities
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="hotel[amenities]"
+                    value="<%= hotel.amenities.join(', ') %>"
+                >
+
+                <small class="text-muted">
+                    Enter amenities separated by commas.
+                </small>
+
+            </div>
+
+
+            <!-- Buttons -->
+
+            <div class="hotel-form-actions">
+
+                <a
+                    href="/hotels/<%= hotel._id %>"
+                    class="btn cancel-form-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="btn save-hotel-btn"
+                >
+                    Update Hotel
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

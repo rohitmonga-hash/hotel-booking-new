@@ -1,0 +1,203 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="container py-4">
+
+    <!-- Page Heading -->
+
+    <div class="text-center mb-4">
+
+        <h1 class="hotels-heading">
+            Explore Hotels
+        </h1>
+
+        <p class="text-muted">
+            Find the perfect place for your stay
+        </p>
+
+    </div>
+
+
+    <!-- Search & Filters -->
+
+    <div class="search-box mb-5">
+
+        <form
+            action="/hotels"
+            method="GET"
+            class="row g-3"
+        >
+
+            <div class="col-md-5">
+
+                <input
+                    type="text"
+                    name="search"
+                    class="form-control"
+                    placeholder="Search hotel, city or state"
+                >
+
+            </div>
+
+            <div class="col-md-2">
+
+                <input
+                    type="number"
+                    name="maxPrice"
+                    class="form-control"
+                    placeholder="Max Price"
+                >
+
+            </div>
+
+            <div class="col-md-2">
+
+                <input
+                    type="number"
+                    name="minRating"
+                    class="form-control"
+                    placeholder="Min Rating"
+                    min="0"
+                    max="5"
+                    step="0.1"
+                >
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button
+                    type="submit"
+                    class="btn search-btn w-100"
+                >
+                    🔍 Search Hotels
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- No Hotels -->
+
+    <% if(allhotels.length === 0){ %>
+
+        <div class="empty-hotels text-center">
+
+            <div class="empty-icon">
+                🏨
+            </div>
+
+            <h3>
+                No hotels found
+            </h3>
+
+            <p class="text-muted">
+                Try searching with a different hotel name, city or state.
+            </p>
+
+        </div>
+
+    <% } %>
+
+
+    <!-- Hotel Cards -->
+
+    <div class="row g-4">
+
+        <% for(let hotel of allhotels){ %>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="hotel-card h-100">
+
+                    <!-- Image -->
+
+                    <div class="hotel-image-wrapper">
+
+                        <img
+                            src="<%= hotel.image.url %>"
+                            class="hotel-image"
+                            alt="<%= hotel.name %>"
+                        >
+
+                        <div class="rating-badge">
+                            ⭐ <%= hotel.rating %>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Card Content -->
+
+                    <div class="hotel-card-body">
+
+                        <h4 class="hotel-name">
+                            <%= hotel.name %>
+                        </h4>
+
+                        <p class="hotel-location">
+                            📍 <%= hotel.city %>, <%= hotel.state %>
+                        </p>
+
+                        <div class="hotel-price">
+
+                            <span>
+                                ₹<%= hotel.price %>
+                            </span>
+
+                            <small>
+                                / night
+                            </small>
+
+                        </div>
+
+                        <a
+                            href="/hotels/<%= hotel._id %>"
+                            class="btn view-hotel-btn w-100"
+                        >
+                            View Details
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+
+    <!-- Pagination -->
+
+    <div class="d-flex justify-content-center gap-2 mt-5 mb-4">
+
+        <% if(currentPage > 1){ %>
+
+            <a
+                href="/hotels?page=<%= currentPage - 1 %>"
+                class="btn pagination-btn"
+            >
+                ← Previous
+            </a>
+
+        <% } %>
+
+
+        <% if(allhotels.length === 6){ %>
+
+            <a
+                href="/hotels?page=<%= currentPage + 1 %>"
+                class="btn pagination-btn"
+            >
+                Next →
+            </a>
+
+        <% } %>
+
+    </div>
+
+</div>

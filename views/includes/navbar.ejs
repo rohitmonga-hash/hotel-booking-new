@@ -1,0 +1,103 @@
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <div class="container">
+
+        <!-- Brand -->
+
+        <a class="navbar-brand fw-bold" href="/hotels">
+            🏨 <span>HotelBooking</span>
+        </a>
+
+
+        <!-- Mobile Toggle -->
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+
+        <!-- Navbar Content -->
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbarNav"
+        >
+
+            <!-- Left Side -->
+
+            <ul class="navbar-nav me-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/hotels">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/hotels/new">
+                        Add Hotel
+                    </a>
+                </li>
+
+            </ul>
+
+
+            <!-- Right Side -->
+
+            <ul class="navbar-nav align-items-lg-center">
+
+                <% if(!currUser){ %>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/signup">
+                            Sign Up
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">
+                            Login
+                        </a>
+                    </li>
+
+                <% } else { %>
+
+                    <li class="nav-item">
+                        <span class="nav-link welcome-user">
+                            Welcome, <%= currUser.username %>
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link booking-link"
+                            href="/bookings"
+                        >
+                            My Bookings
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a
+                            class="nav-link logout-link"
+                            href="/logout"
+                        >
+                            Logout
+                        </a>
+                    </li>
+
+                <% } %>
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
